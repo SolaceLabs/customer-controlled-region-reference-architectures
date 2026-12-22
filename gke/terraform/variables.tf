@@ -128,7 +128,7 @@ variable "max_pods_per_node_system" {
 
 variable "max_pods_per_node_messaging" {
   type        = number
-  default     = 8
+  default     = 16
   description = "The maximum number of pods per worker node for the messaging node pools."
 }
 

@@ -18,6 +18,21 @@ data "google_container_engine_versions" "this" {
   version_prefix = "${var.kubernetes_version}."
 }
 
+data "google_container_engine_versions" "all" {
+  location = var.region
+}
+
+# `latest_master_version` on the filtered data source ignores `version_prefix`
+# and returns the overall latest GKE master version in the region — using it
+# would silently create a cluster at a version the caller did not request. Pick
+# the head of `valid_master_versions` instead, which honors the prefix.
+locals {
+  resolved_master_version = try(data.google_container_engine_versions.this.valid_master_versions[0], null)
+  supported_master_minors_in_region = distinct([
+    for v in data.google_container_engine_versions.all.valid_master_versions : regex("^\\d+\\.\\d+", v)
+  ])
+}
+
 resource "google_container_cluster" "cluster" {
   #checkov:skip=CKV_GCP_67:Rule no longer applicable - oldest master version possible is much newer than 1.12
   #checkov:skip=CKV_GCP_24:Pod Security Policy has been deprecated in Kubernetes
@@ -30,7 +45,7 @@ resource "google_container_cluster" "cluster" {
   network    = var.network_name
   subnetwork = var.subnetwork_name
 
-  min_master_version = data.google_container_engine_versions.this.latest_master_version
+  min_master_version = local.resolved_master_version
 
   resource_labels = var.common_labels
 
@@ -104,5 +119,10 @@ resource "google_container_cluster" "cluster" {
 
   lifecycle {
     ignore_changes = [min_master_version]
+
+    precondition {
+      condition     = local.resolved_master_version != null
+      error_message = "kubernetes_version '${var.kubernetes_version}' matches no supported GKE master versions in ${var.region}. Supported minor versions: ${join(", ", local.supported_master_minors_in_region)}."
+    }
   }
 }

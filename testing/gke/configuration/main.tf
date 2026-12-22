@@ -25,6 +25,10 @@ users:
       exec:
         apiVersion: client.authentication.k8s.io/v1beta1
         command: gke-gcloud-auth-plugin
+        args:
+          # Bypass gcloud SDK 591.0.0 regression that crashes `config config-helper`;
+          # read GOOGLE_APPLICATION_CREDENTIALS directly. Remove once gcloud fixes it.
+          - --use_application_default_credentials
         interactiveMode: IfAvailable
         provideClusterInfo: true
 KUBECONFIG

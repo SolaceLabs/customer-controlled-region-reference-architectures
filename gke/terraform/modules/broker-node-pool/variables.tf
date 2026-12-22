@@ -28,6 +28,12 @@ variable "worker_node_machine_type" {
   description = "The machine type used for the worker nodes in this node pool."
 }
 
+variable "worker_node_disk_size_gb" {
+  type        = number
+  description = "The boot disk size in GB for the worker nodes in this node pool."
+  default     = 50
+}
+
 variable "worker_node_service_account" {
   type        = string
   description = "The service account that will be assigned to the worker nodes in this node pool."

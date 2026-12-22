@@ -36,7 +36,7 @@ variable "subnetwork_name" {
 
 variable "kubernetes_version" {
   type        = string
-  description = "The kubernetes version to use. Only used a creation time, ignored once the cluster exists."
+  description = "The Kubernetes version prefix to use (e.g. \"1.33\"). The cluster is created at the latest GKE patch matching this prefix in the target region; the module fails with a precondition error if no match exists. Only used at creation time, ignored once the cluster exists."
 }
 
 variable "secondary_range_name_services" {

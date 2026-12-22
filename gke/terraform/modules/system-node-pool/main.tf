@@ -18,6 +18,7 @@ resource "google_container_node_pool" "this" {
 
   node_config {
     machine_type    = var.worker_node_machine_type
+    disk_size_gb    = var.worker_node_disk_size_gb
     image_type      = "COS_CONTAINERD"
     oauth_scopes    = local.worker_node_oauth_scopes
     service_account = var.worker_node_service_account

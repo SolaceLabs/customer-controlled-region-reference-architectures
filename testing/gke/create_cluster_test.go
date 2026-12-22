@@ -14,7 +14,7 @@ import (
 
 // Prerequisite, set the GCP project with: export TF_VAR_project=<project>
 
-const KubernetesVersion = "1.29"
+const KubernetesVersion = "1.37"
 
 func destroyGke(t *testing.T, options *terraform.Options, networkName string) {
 	if _, err := terraform.DestroyE(t, options); err == nil {
