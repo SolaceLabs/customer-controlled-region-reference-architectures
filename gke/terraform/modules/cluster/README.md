@@ -23,6 +23,7 @@ No modules.
 | [google_container_cluster.cluster](https://registry.terraform.io/providers/hashicorp/google/6.42.0/docs/resources/container_cluster) | resource |
 | [google_project_iam_member.default_worker_node](https://registry.terraform.io/providers/hashicorp/google/6.42.0/docs/resources/project_iam_member) | resource |
 | [google_service_account.cluster](https://registry.terraform.io/providers/hashicorp/google/6.42.0/docs/resources/service_account) | resource |
+| [google_container_engine_versions.all](https://registry.terraform.io/providers/hashicorp/google/6.42.0/docs/data-sources/container_engine_versions) | data source |
 | [google_container_engine_versions.this](https://registry.terraform.io/providers/hashicorp/google/6.42.0/docs/data-sources/container_engine_versions) | data source |
 
 ## Inputs
@@ -33,7 +34,7 @@ No modules.
 | <a name="input_common_labels"></a> [common\_labels](#input\_common\_labels) | Labels that are added to all resources created by this module. | `map(string)` | `{}` | no |
 | <a name="input_kubernetes_api_authorized_networks"></a> [kubernetes\_api\_authorized\_networks](#input\_kubernetes\_api\_authorized\_networks) | The list of CIDRs that can access the Kubernetes API, in addition to the bastion host and worker nodes (which are added by default). | `list(string)` | `[]` | no |
 | <a name="input_kubernetes_api_public_access"></a> [kubernetes\_api\_public\_access](#input\_kubernetes\_api\_public\_access) | When set to true, the Kubernetes API is accessible publicly from the provided authorized networks. | `bool` | `false` | no |
-| <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | The kubernetes version to use. Only used a creation time, ignored once the cluster exists. | `string` | n/a | yes |
+| <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | The Kubernetes version prefix to use (e.g. "1.33"). The cluster is created at the latest GKE patch matching this prefix in the target region; the module fails with a precondition error if no match exists. Only used at creation time, ignored once the cluster exists. | `string` | n/a | yes |
 | <a name="input_master_ipv4_cidr_block"></a> [master\_ipv4\_cidr\_block](#input\_master\_ipv4\_cidr\_block) | The CIDR used to assign IPs to the Kubernetes API endpoints. | `string` | n/a | yes |
 | <a name="input_network_name"></a> [network\_name](#input\_network\_name) | The name of the network where the cluster will reside. | `string` | n/a | yes |
 | <a name="input_project"></a> [project](#input\_project) | The GCP project that the cluster will reside in. | `string` | n/a | yes |

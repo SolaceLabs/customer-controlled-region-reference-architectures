@@ -37,8 +37,8 @@ No modules.
 | <a name="input_node_pool_taints"></a> [node\_pool\_taints](#input\_node\_pool\_taints) | Kubernetes taints added to worker nodes in the node pool. | `list(map(string))` | n/a | yes |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | n/a | yes |
 | <a name="input_secondary_range_name"></a> [secondary\_range\_name](#input\_secondary\_range\_name) | The name of the secondary CIDR range for the node pool. | `string` | n/a | yes |
-| <a name="input_worker_node_machine_type"></a> [worker\_node\_machine\_type](#input\_worker\_node\_machine\_type) | The machine type used for the worker nodes in this node pool. | `string` | n/a | yes |
 | <a name="input_worker_node_disk_size_gb"></a> [worker\_node\_disk\_size\_gb](#input\_worker\_node\_disk\_size\_gb) | The boot disk size in GB for the worker nodes in this node pool. | `number` | `50` | no |
+| <a name="input_worker_node_machine_type"></a> [worker\_node\_machine\_type](#input\_worker\_node\_machine\_type) | The machine type used for the worker nodes in this node pool. | `string` | n/a | yes |
 | <a name="input_worker_node_service_account"></a> [worker\_node\_service\_account](#input\_worker\_node\_service\_account) | The service account that will be assigned to the worker nodes in this node pool. | `string` | n/a | yes |
 
 ## Outputs
